@@ -1404,6 +1404,11 @@ p {
   line-height: 1.5;
 }
 
+[data-cms="contact.hours"],
+[data-cms="footer.hours"] {
+  white-space: pre-line;
+}
+
 /* Carte zone visuelle sans cookie */
 .map-card {
   position: relative;

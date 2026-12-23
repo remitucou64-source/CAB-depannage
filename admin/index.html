@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — SARL CAB Dépannage</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+    .admin-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+    .admin-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 2.6rem);
+      box-shadow: var(--shadow-elev);
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.65rem;
+    }
+    .admin-brand img {
+      width: 40px;
+      height: 40px;
+    }
+    .admin-card h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+    .admin-card > p {
+      font-size: 0.92rem;
+      margin-bottom: 1.6rem;
+    }
+    .admin-card .field + .field {
+      margin-top: 1rem;
+    }
+    .admin-card .btn {
+      width: 100%;
+      margin-top: 1.35rem;
+    }
+    .admin-err {
+      margin-top: 1rem;
+      padding: 0.68rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: #fdf0ee;
+      border: 1px solid #f0cbc5;
+      color: #a52d1d;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .admin-err.is-visible {
+      display: block;
+    }
+    .admin-back {
+      display: block;
+      text-align: center;
+      margin-top: 1.3rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .admin-back:hover {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-wrap">
+    <div class="admin-card">
+      <div class="admin-brand">
+        <img src="../assets/images/logo-cab-mark.svg" alt="SARL CAB" width="40" height="40">
+        <div>
+          <div class="brand__name">SARL CAB</div>
+          <div class="brand__sub">Espace administration</div>
+        </div>
+      </div>
+
+      <h1>Modifier le site</h1>
+      <p>Connectez-vous pour modifier directement les textes, les écritures, les tarifs et les photos sur la page.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Identifiant</label>
+          <input id="username" name="username" type="text" required autocomplete="username" placeholder="Votre identifiant">
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <div class="admin-err" id="login-err" role="alert"></div>
+        <button class="btn btn--primary" type="submit" id="login-btn">Se connecter</button>
+      </form>
+
+      <a class="admin-back" href="../">← Retour au site</a>
+    </div>
+  </main>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" });
+        if (res.ok) {
+          const me = await res.json();
+          if (me && me.authenticated) {
+            window.location.replace("/?edit=1");
+            return;
+          }
+        }
+      } catch {}
+
+      const form = document.getElementById("login-form");
+      const errBox = document.getElementById("login-err");
+      const btn = document.getElementById("login-btn");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        errBox.classList.remove("is-visible");
+        btn.disabled = true;
+        btn.textContent = "Connexion…";
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: form.username.value.trim(),
+              password: form.password.value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            errBox.textContent = data.error || "Identifiants incorrects.";
+            errBox.classList.add("is-visible");
+            return;
+          }
+          window.location.replace("/?edit=1");
+        } catch {
+          errBox.textContent = "Impossible de joindre le serveur. Réessayez dans un instant.";
+          errBox.classList.add("is-visible");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Se connecter";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

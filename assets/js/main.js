@@ -143,7 +143,8 @@
         message || "(Aucun détail complémentaire précisé)"
       ].join("\n");
 
-      const mailtoUrl = `mailto:cabdepannage@orange.fr?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(lastSummary)}`;
+      const targetEmail = window.CAB_CONTACT_EMAIL || "cabdepannage@orange.fr";
+      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(lastSummary)}`;
 
       if (mailtoBtn) mailtoBtn.setAttribute("href", mailtoUrl);
       if (successBox) successBox.classList.add("is-visible");

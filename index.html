@@ -83,23 +83,23 @@
       <a class="brand" href="#top" aria-label="SARL CAB Dépannage — Accueil">
         <img class="brand__mark" src="assets/images/logo-cab-mark.svg" alt="" width="38" height="38">
         <span class="brand__text">
-          <span class="brand__name">SARL CAB</span>
-          <span class="brand__sub">Chauffage · Clim · Plomberie</span>
+          <span class="brand__name" data-cms="brand.name">SARL CAB</span>
+          <span class="brand__sub" data-cms="brand.sub">Chauffage · Clim · Plomberie</span>
         </span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
-        <a href="#services">Services</a>
-        <a href="#offre">Offre</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="#apropos">À propos</a>
-        <a href="#contact">Contact</a>
+        <a href="#services" data-cms="nav.services">Services</a>
+        <a href="#offre" data-cms="nav.offer" data-offer-item>Offre</a>
+        <a href="#tarifs" data-cms="nav.tarifs">Tarifs</a>
+        <a href="#apropos" data-cms="nav.about">À propos</a>
+        <a href="#contact" data-cms="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--primary btn--sm tabular" href="tel:+33670357397">
+        <a class="btn btn--primary btn--sm tabular" href="tel:+33670357397" data-cms-tel-link="phone1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          06 70 35 73 97
+          <span data-cms="contact.phone1" data-cms-sync="phone1">06 70 35 73 97</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Ouvrir le menu">
           <svg data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -113,15 +113,15 @@
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Menu de navigation">
     <nav class="mobile-drawer__links" aria-label="Navigation mobile">
       <a href="#services">Services</a>
-      <a href="#offre">Action du moment</a>
+      <a href="#offre" data-offer-item>Action du moment</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="mobile-drawer__meta">
-      <p>2 avenue des Cèdres, 65800 Aureilhan</p>
+      <p data-cms-sync="address">2 avenue des Cèdres, 65800 Aureilhan</p>
       <p class="tabular">Lun–Jeu 9h–12h / 14h–18h · Ven 9h–12h / 14h–17h</p>
-      <a class="btn btn--accent" href="tel:+33670357397">Appeler le 06 70 35 73 97</a>
+      <a class="btn btn--accent" href="tel:+33670357397" data-cms-tel-link="phone1">Appeler le <span data-cms-sync="phone1">06 70 35 73 97</span></a>
     </div>
   </div>
 
@@ -133,48 +133,48 @@
           <div class="hero-copy">
             <span class="hero-badge">
               <span class="hero-badge__dot" aria-hidden="true"></span>
-              Aureilhan (65) · Entreprise certifiée RGE
+              <span data-cms="hero.badge">Aureilhan (65) · Entreprise certifiée RGE</span>
             </span>
-            <h1>Votre confort thermique, <em>simplement</em> et durablement.</h1>
-            <p class="hero-lead">
+            <h1 data-cms="hero.title">Votre confort thermique, simplement et durablement.</h1>
+            <p class="hero-lead" data-cms="hero.lead">
               Installation, entretien et dépannage de chaudières, pompes à chaleur, climatisation et plomberie autour de Tarbes — dans les Hautes-Pyrénées (65), le Gers (32) et les Pyrénées-Atlantiques (64).
             </p>
             <div class="hero-cta">
               <a class="btn btn--accent" href="#contact" data-select-subject="Demande de devis gratuit">
-                Demander un devis gratuit
+                <span data-cms="hero.cta1">Demander un devis gratuit</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a class="btn btn--ghost tabular" href="tel:+33562360485">
-                05 62 36 04 85
+              <a class="btn btn--ghost tabular" href="tel:+33562360485" data-cms-tel-link="phone2">
+                <span data-cms="contact.phone2" data-cms-sync="phone2">05 62 36 04 85</span>
               </a>
             </div>
             <div class="hero-meta">
               <span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Étude &amp; devis gratuits
+                <span data-cms="hero.meta1">Étude &amp; devis gratuits</span>
               </span>
               <span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Accompagnement aides RGE
+                <span data-cms="hero.meta2">Accompagnement aides RGE</span>
               </span>
               <span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Interlocuteur unique
+                <span data-cms="hero.meta3">Interlocuteur unique</span>
               </span>
             </div>
           </div>
 
           <div class="hero-visual">
-            <div class="hero-frame">
-              <img src="assets/images/hero-pyrenees.jpg" alt="Intérieur lumineux et confortable ouvert sur les montagnes des Pyrénées" width="1200" height="900" loading="eager">
+            <div class="hero-frame" data-cms-img-wrap="hero">
+              <img src="assets/images/hero-pyrenees.jpg" alt="Intérieur lumineux et confortable ouvert sur les montagnes des Pyrénées" width="1200" height="900" loading="eager" data-cms-img="hero">
             </div>
             <div class="hero-float">
               <span class="hero-float__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
               </span>
               <div>
-                <div class="hero-float__title">Permanence hivernale</div>
-                <div class="hero-float__sub">Dépannage assuré le samedi jusqu'à 15h00 en hiver.</div>
+                <div class="hero-float__title" data-cms="hero.float.title">Permanence hivernale</div>
+                <div class="hero-float__sub" data-cms="hero.float.sub">Dépannage assuré le samedi jusqu'à 15h00 en hiver.</div>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@
 
         <!-- Bandeau qualifications (uniques, sans doublon) -->
         <div class="trust-strip" aria-label="Qualifications et affiliations professionnelles">
-          <span class="trust-strip__label">Qualifications &amp; labels</span>
+          <span class="trust-strip__label" data-cms="trust.label">Qualifications &amp; labels</span>
           <div class="trust-logos">
             <span class="trust-logo" title="RGE Qualibat — Votre label de fiabilité">
               <img src="assets/images/cert-rge.jpg" alt="RGE Qualibat" loading="lazy">
@@ -205,9 +205,9 @@
     <section class="section section--alt" id="services">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Nos prestations</span>
-          <h2>Quatre pôles d'expertise au service de votre habitat.</h2>
-          <p>Experts de la rénovation énergétique chez les particuliers, nous vous accompagnons de l'étude initiale jusqu'à l'entretien régulier de vos équipements.</p>
+          <span class="eyebrow" data-cms="services.eyebrow">Nos prestations</span>
+          <h2 data-cms="services.title">Quatre pôles d'expertise au service de votre habitat.</h2>
+          <p data-cms="services.lead">Experts de la rénovation énergétique chez les particuliers, nous vous accompagnons de l'étude initiale jusqu'à l'entretien régulier de vos équipements.</p>
         </div>
 
         <div class="services-grid">
@@ -217,15 +217,15 @@
               <span class="service-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-2-1-4-2-5.5-.5 2-2 3-3 3 1.5-2.5 0-5.5-2-7.5z"/></svg>
               </span>
-              <span class="service-tag">Gaz &amp; fioul</span>
+              <span class="service-tag" data-cms="svc1.tag">Gaz &amp; fioul</span>
             </div>
-            <h3>Chauffage</h3>
-            <p>Étude complète, installation dans les règles de l'art, remplacement, entretien et dépannage de votre chaudière avec remplacement des pièces défectueuses (selon disponibilité fabricant).</p>
+            <h3 data-cms="svc1.title">Chauffage</h3>
+            <p data-cms="svc1.desc">Étude complète, installation dans les règles de l'art, remplacement, entretien et dépannage de votre chaudière avec remplacement des pièces défectueuses (selon disponibilité fabricant).</p>
             <ul class="service-list">
-              <li>Étude &amp; pose</li>
-              <li>Entretien</li>
-              <li>Dépannage</li>
-              <li>Remplacement</li>
+              <li data-cms="svc1.l1">Étude &amp; pose</li>
+              <li data-cms="svc1.l2">Entretien</li>
+              <li data-cms="svc1.l3">Dépannage</li>
+              <li data-cms="svc1.l4">Remplacement</li>
             </ul>
           </article>
 
@@ -235,15 +235,15 @@
               <span class="service-icon service-icon--sage" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
               </span>
-              <span class="service-tag">Air / Eau · RGE</span>
+              <span class="service-tag" data-cms="svc2.tag">Air / Eau · RGE</span>
             </div>
-            <h3>Pompes à chaleur</h3>
-            <p>Vous envisagez de remplacer votre chaudière par une pompe à chaleur air-eau ? Nous assurons l'étude, la pose certifiée RGE, la maintenance annuelle et le suivi de vos dossiers d'aides financières.</p>
+            <h3 data-cms="svc2.title">Pompes à chaleur</h3>
+            <p data-cms="svc2.desc">Vous envisagez de remplacer votre chaudière par une pompe à chaleur air-eau ? Nous assurons l'étude, la pose certifiée RGE, la maintenance annuelle et le suivi de vos dossiers d'aides financières.</p>
             <ul class="service-list">
-              <li>PAC air-eau</li>
-              <li>Forfait préventif</li>
-              <li>Contrat annuel</li>
-              <li>Aides financières</li>
+              <li data-cms="svc2.l1">PAC air-eau</li>
+              <li data-cms="svc2.l2">Forfait préventif</li>
+              <li data-cms="svc2.l3">Contrat annuel</li>
+              <li data-cms="svc2.l4">Aides financières</li>
             </ul>
           </article>
 
@@ -253,15 +253,15 @@
               <span class="service-icon service-icon--sky" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
               </span>
-              <span class="service-tag">Mono-split &amp; réversible</span>
+              <span class="service-tag" data-cms="svc3.tag">Mono-split &amp; réversible</span>
             </div>
-            <h3>Climatisation</h3>
-            <p>Conseil personnalisé selon la surface de votre logement, vos besoins et votre budget. Fourniture, installation propre, entretien périodique et dépannage par un opérateur habilité fluides frigorigènes.</p>
+            <h3 data-cms="svc3.title">Climatisation</h3>
+            <p data-cms="svc3.desc">Conseil personnalisé selon la surface de votre logement, vos besoins et votre budget. Fourniture, installation propre, entretien périodique et dépannage par un opérateur habilité fluides frigorigènes.</p>
             <ul class="service-list">
-              <li>Conseil sur mesure</li>
-              <li>Installation</li>
-              <li>Entretien</li>
-              <li>Dépannage</li>
+              <li data-cms="svc3.l1">Conseil sur mesure</li>
+              <li data-cms="svc3.l2">Installation</li>
+              <li data-cms="svc3.l3">Entretien</li>
+              <li data-cms="svc3.l4">Dépannage</li>
             </ul>
           </article>
 
@@ -271,11 +271,11 @@
               <span class="service-icon service-icon--ink" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
               </span>
-              <span class="service-tag">Dépannage rapide</span>
+              <span class="service-tag" data-cms="svc4.tag">Dépannage rapide</span>
             </div>
-            <h3>Plomberie &amp; eau chaude sanitaire</h3>
-            <p>Intervention rapide pour vos pannes d'eau chaude (électrique, thermodynamique ou énergie renouvelable), fuites, robinets cassés et tuyauterie encrassée.</p>
-            <p class="service-note">Nous n'effectuons pas de poses complètes d'installations de plomberie ni de systèmes d'eau chaude sanitaire.</p>
+            <h3 data-cms="svc4.title">Plomberie &amp; eau chaude sanitaire</h3>
+            <p data-cms="svc4.desc">Intervention rapide pour vos pannes d'eau chaude (électrique, thermodynamique ou énergie renouvelable), fuites, robinets cassés et tuyauterie encrassée.</p>
+            <p class="service-note" data-cms="svc4.note">Nous n'effectuons pas de poses complètes d'installations de plomberie ni de systèmes d'eau chaude sanitaire.</p>
           </article>
         </div>
 
@@ -283,67 +283,67 @@
         <div class="values-row reveal">
           <div class="value-item">
             <span class="value-item__num tabular">01</span>
-            <h3>Proximité &amp; réactivité</h3>
-            <p>Basés à Aureilhan, nous intervenons rapidement chez vous, y compris en cas de panne urgente, dans un esprit d'artisanat local.</p>
+            <h3 data-cms="val1.title">Proximité &amp; réactivité</h3>
+            <p data-cms="val1.desc">Basés à Aureilhan, nous intervenons rapidement chez vous, y compris en cas de panne urgente, dans un esprit d'artisanat local.</p>
           </div>
           <div class="value-item">
             <span class="value-item__num tabular">02</span>
-            <h3>Écoute &amp; interlocuteur unique</h3>
-            <p>Du premier conseil au suivi après installation, vous échangez toujours avec le même interlocuteur attentif à vos besoins réels.</p>
+            <h3 data-cms="val2.title">Écoute &amp; interlocuteur unique</h3>
+            <p data-cms="val2.desc">Du premier conseil au suivi après installation, vous échangez toujours avec le même interlocuteur attentif à vos besoins réels.</p>
           </div>
           <div class="value-item">
             <span class="value-item__num tabular">03</span>
-            <h3>Exigence &amp; qualité certifiée</h3>
-            <p>Portée par 3 co-gérants qualifiés et expérimentés, la SARL CAB sélectionne des équipements fiables soutenus par des partenaires reconnus.</p>
+            <h3 data-cms="val3.title">Exigence &amp; qualité certifiée</h3>
+            <p data-cms="val3.desc">Portée par 3 co-gérants qualifiés et expérimentés, la SARL CAB sélectionne des équipements fiables soutenus par des partenaires reconnus.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Action du moment -->
-    <section class="section" id="offre">
+    <section class="section" id="offre" data-offer-section>
       <div class="container">
         <div class="offer-card reveal">
           <div class="offer-content">
-            <span class="eyebrow eyebrow--light">Action du moment</span>
-            <h2>Climatisation mono-split clé en main.</h2>
-            <p>Profitez d'une installation soignée et discrète pour rafraîchir votre intérieur l'été et gagner en confort toute l'année.</p>
+            <span class="eyebrow eyebrow--light" data-cms="offer.eyebrow">Action du moment</span>
+            <h2 data-cms="offer.title">Climatisation mono-split clé en main.</h2>
+            <p data-cms="offer.lead">Profitez d'une installation soignée et discrète pour rafraîchir votre intérieur l'été et gagner en confort toute l'année.</p>
 
             <div class="offer-price">
-              <span class="offer-price__amount">1 500 €</span>
-              <span class="offer-price__unit">TTC posé</span>
+              <span class="offer-price__amount" data-cms="offer.price">1 500 €</span>
+              <span class="offer-price__unit" data-cms="offer.unit">TTC posé</span>
             </div>
 
             <ul class="offer-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Fourniture &amp; pose comprises
+                <span data-cms="offer.l1">Fourniture &amp; pose comprises</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Mono-split fluide R32
+                <span data-cms="offer.l2">Mono-split fluide R32</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Pose dos à dos
+                <span data-cms="offer.l3">Pose dos à dos</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Puissance 3,5 kW
+                <span data-cms="offer.l4">Puissance 3,5 kW</span>
               </li>
             </ul>
 
             <div class="offer-actions">
               <a class="btn btn--light" href="#contact" data-select-subject="Offre climatisation mono-split (1 500 € TTC)">
-                Demander cette offre
+                <span data-cms="offer.cta">Demander cette offre</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <span class="offer-disclaimer">Dans la limite des stocks disponibles · Confirmation sur devis</span>
+              <span class="offer-disclaimer" data-cms="offer.disclaimer">Dans la limite des stocks disponibles · Confirmation sur devis</span>
             </div>
           </div>
 
-          <div class="offer-media">
-            <img src="assets/images/promo-clim.jpg" alt="Climatiseur mural mono-split blanc discret dans un salon lumineux" width="1200" height="900" loading="lazy">
+          <div class="offer-media" data-cms-img-wrap="promo">
+            <img src="assets/images/promo-clim.jpg" alt="Climatiseur mural mono-split blanc discret dans un salon lumineux" width="1200" height="900" loading="lazy" data-cms-img="promo">
           </div>
         </div>
       </div>
@@ -353,9 +353,9 @@
     <section class="section section--alt" id="tarifs">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Transparence</span>
-          <h2>Des tarifs clairs, sans mauvaise surprise.</h2>
-          <p>Grilles applicables dans un rayon de 25 km autour de Tarbes. Tous les projets de remplacement font l'objet d'une visite et d'un devis gratuits.</p>
+          <span class="eyebrow" data-cms="tarifs.eyebrow">Transparence</span>
+          <h2 data-cms="tarifs.title">Des tarifs clairs, sans mauvaise surprise.</h2>
+          <p data-cms="tarifs.lead">Grilles applicables dans un rayon de 25 km autour de Tarbes. Tous les projets de remplacement font l'objet d'une visite et d'un devis gratuits.</p>
         </div>
 
         <div class="tarifs-tabs reveal" role="tablist" aria-label="Catégories de tarifs">
@@ -380,46 +380,46 @@
                 <tbody>
                   <tr>
                     <td>
-                      <span class="tarif-name">Chaudière gaz, fioul &amp; chauffe-eau gaz</span>
-                      <span class="tarif-sub">Main-d'œuvre de dépannage</span>
+                      <span class="tarif-name" data-cms="tr1.name">Chaudière gaz, fioul &amp; chauffe-eau gaz</span>
+                      <span class="tarif-sub" data-cms="tr1.sub">Main-d'œuvre de dépannage</span>
                     </td>
-                    <td class="is-num"><span class="tarif-price">63,30 €</span></td>
-                    <td class="is-num"><span class="tarif-price">66,00 €</span></td>
-                    <td class="is-num"><span class="tarif-price">72,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr1.p55">63,30 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr1.p10">66,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr1.p20">72,00 €</span></td>
                   </tr>
                   <tr>
                     <td>
-                      <span class="tarif-name">Pompe à chaleur, climatisation &amp; chauffe-eau thermodynamique</span>
-                      <span class="tarif-sub">Appareils monobloc &amp; systèmes thermodynamiques</span>
+                      <span class="tarif-name" data-cms="tr2.name">Pompe à chaleur, climatisation &amp; chauffe-eau thermodynamique</span>
+                      <span class="tarif-sub" data-cms="tr2.sub">Appareils monobloc &amp; systèmes thermodynamiques</span>
                     </td>
-                    <td class="is-num"><span class="tarif-price">73,85 €</span></td>
-                    <td class="is-num"><span class="tarif-price">77,00 €</span></td>
-                    <td class="is-num"><span class="tarif-price">84,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr2.p55">73,85 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr2.p10">77,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr2.p20">84,00 €</span></td>
                   </tr>
                   <tr>
                     <td>
-                      <span class="tarif-name">Plomberie</span>
-                      <span class="tarif-sub">Fuites, robinetterie, réparations sanitaires</span>
+                      <span class="tarif-name" data-cms="tr3.name">Plomberie</span>
+                      <span class="tarif-sub" data-cms="tr3.sub">Fuites, robinetterie, réparations sanitaires</span>
                     </td>
-                    <td class="is-num"><span class="tarif-na">Non applicable</span></td>
-                    <td class="is-num"><span class="tarif-price">60,50 €</span></td>
-                    <td class="is-num"><span class="tarif-price">66,00 €</span></td>
+                    <td class="is-num"><span class="tarif-na" data-cms="tr3.p55">Non applicable</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr3.p10">60,50 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr3.p20">66,00 €</span></td>
                   </tr>
                   <tr>
                     <td>
-                      <span class="tarif-name">Déplacement</span>
-                      <span class="tarif-sub">Dans un rayon de 25 km autour de Tarbes</span>
+                      <span class="tarif-name" data-cms="tr4.name">Déplacement</span>
+                      <span class="tarif-sub" data-cms="tr4.sub">Dans un rayon de 25 km autour de Tarbes</span>
                     </td>
-                    <td class="is-num"><span class="tarif-price">16,00 €</span></td>
-                    <td class="is-num"><span class="tarif-price">17,00 €</span></td>
-                    <td class="is-num"><span class="tarif-price">18,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr4.p55">16,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr4.p10">17,00 €</span></td>
+                    <td class="is-num"><span class="tarif-price" data-cms="tr4.p20">18,00 €</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div class="table-foot">
-              <span>Le taux de TVA dépend de l'ancienneté du logement et du type d'équipement.</span>
-              <span>Pièces détachées facturées en sus sur devis.</span>
+              <span data-cms="tarifs.foot1">Le taux de TVA dépend de l'ancienneté du logement et du type d'équipement.</span>
+              <span data-cms="tarifs.foot2">Pièces détachées facturées en sus sur devis.</span>
             </div>
           </div>
         </div>
@@ -430,96 +430,96 @@
             <article class="plan-card">
               <div class="plan-head">
                 <div>
-                  <h3>Forfait Préventif</h3>
-                  <p>Visite annuelle ponctuelle — PAC Air/Eau</p>
+                  <h3 data-cms="plan1.title">Forfait Préventif</h3>
+                  <p data-cms="plan1.sub">Visite annuelle ponctuelle — PAC Air/Eau</p>
                 </div>
               </div>
               <div class="plan-prices">
                 <div class="plan-row">
-                  <span class="plan-row__label">PAC Air/Eau standard</span>
+                  <span class="plan-row__label" data-cms="plan1.r1.label">PAC Air/Eau standard</span>
                   <span class="plan-row__vals">
-                    <strong>142 €</strong> <small>TTC (TVA 5,5 %) · 162 € (TVA 20 %)</small>
+                    <strong data-cms="plan1.r1.price">142 €</strong> <small data-cms="plan1.r1.detail">TTC (TVA 5,5 %) · 162 € (TVA 20 %)</small>
                   </span>
                 </div>
                 <div class="plan-row">
-                  <span class="plan-row__label">PAC Air/Eau Haute Température</span>
+                  <span class="plan-row__label" data-cms="plan1.r2.label">PAC Air/Eau Haute Température</span>
                   <span class="plan-row__vals">
-                    <strong>142 €</strong> <small>TTC (TVA 5,5 %) · 162 € (TVA 20 %)</small>
+                    <strong data-cms="plan1.r2.price">142 €</strong> <small data-cms="plan1.r2.detail">TTC (TVA 5,5 %) · 162 € (TVA 20 %)</small>
                   </span>
                 </div>
               </div>
               <ul class="plan-features">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Programmation annuelle
+                  <span data-cms="plan1.f1">Programmation annuelle</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Visite d'entretien annuelle obligatoire
+                  <span data-cms="plan1.f2">Visite d'entretien annuelle obligatoire</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Délivrance d'une attestation de contrôle
+                  <span data-cms="plan1.f3">Délivrance d'une attestation de contrôle</span>
                 </li>
               </ul>
-              <a class="btn btn--ghost btn--sm" href="#contact" data-select-subject="Forfait préventif entretien PAC">Choisir le forfait</a>
+              <a class="btn btn--ghost btn--sm" href="#contact" data-select-subject="Forfait préventif entretien PAC" data-cms="plan1.cta">Choisir le forfait</a>
             </article>
 
             <article class="plan-card plan-card--featured">
               <div class="plan-head">
                 <div>
-                  <h3>Contrat d'Entretien</h3>
-                  <p>Sérénité complète — 1 an renouvelable</p>
+                  <h3 data-cms="plan2.title">Contrat d'Entretien</h3>
+                  <p data-cms="plan2.sub">Sérénité complète — 1 an renouvelable</p>
                 </div>
-                <span class="plan-pill">Recommandé</span>
+                <span class="plan-pill" data-cms="plan2.pill">Recommandé</span>
               </div>
               <div class="plan-prices">
                 <div class="plan-row">
-                  <span class="plan-row__label">PAC Air/Eau standard</span>
+                  <span class="plan-row__label" data-cms="plan2.r1.label">PAC Air/Eau standard</span>
                   <span class="plan-row__vals">
-                    <strong>200 €</strong> <small>TTC (TVA 5,5 %) · 230 € (TVA 20 %)</small>
+                    <strong data-cms="plan2.r1.price">200 €</strong> <small data-cms="plan2.r1.detail">TTC (TVA 5,5 %) · 230 € (TVA 20 %)</small>
                   </span>
                 </div>
                 <div class="plan-row">
-                  <span class="plan-row__label">PAC Air/Eau Haute Température</span>
+                  <span class="plan-row__label" data-cms="plan2.r2.label">PAC Air/Eau Haute Température</span>
                   <span class="plan-row__vals">
-                    <strong>250 €</strong> <small>TTC (TVA 5,5 %) · 285 € (TVA 20 %)</small>
+                    <strong data-cms="plan2.r2.price">250 €</strong> <small data-cms="plan2.r2.detail">TTC (TVA 5,5 %) · 285 € (TVA 20 %)</small>
                   </span>
                 </div>
               </div>
               <ul class="plan-features">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Programmation, visite obligatoire &amp; attestation
+                  <span data-cms="plan2.f1">Programmation, visite obligatoire &amp; attestation</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Délai d'intervention garanti
+                  <span data-cms="plan2.f2">Délai d'intervention garanti</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Main-d'œuvre &amp; déplacement compris
+                  <span data-cms="plan2.f3">Main-d'œuvre &amp; déplacement compris</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Dépannages illimités (hors circuit frigorifique)
+                  <span data-cms="plan2.f4">Dépannages illimités (hors circuit frigorifique)</span>
                 </li>
               </ul>
-              <a class="btn btn--primary btn--sm" href="#contact" data-select-subject="Contrat d'entretien annuel PAC">Souscrire au contrat</a>
+              <a class="btn btn--primary btn--sm" href="#contact" data-select-subject="Contrat d'entretien annuel PAC" data-cms="plan2.cta">Souscrire au contrat</a>
             </article>
           </div>
-          <p class="form-foot-note">TVA 10 % non applicable sur ces formules · Zone d'intervention de 25 km autour de Tarbes · Contrat d'un an renouvelable par tacite reconduction.</p>
+          <p class="form-foot-note" data-cms="plans.note">TVA 10 % non applicable sur ces formules · Zone d'intervention de 25 km autour de Tarbes · Contrat d'un an renouvelable par tacite reconduction.</p>
         </div>
 
         <!-- Onglet 3 : Remplacement & aides -->
         <div class="tarif-panel" id="panel-remplacement" role="tabpanel" aria-labelledby="tab-remplacement">
           <div class="devis-banner">
             <div>
-              <h3>Étude technique et devis gratuits après visite sur chantier.</h3>
-              <p>Pour tout remplacement de chaudière (gaz ou fioul), installation de climatisation, pompe à chaleur ou système de production d'eau chaude sanitaire, nous réalisons une visite de reconnaissance offerte. Certifiés RGE, nous vous aidons également à constituer vos dossiers de demande d'aides financières.</p>
+              <h3 data-cms="devis.title">Étude technique et devis gratuits après visite sur chantier.</h3>
+              <p data-cms="devis.desc">Pour tout remplacement de chaudière (gaz ou fioul), installation de climatisation, pompe à chaleur ou système de production d'eau chaude sanitaire, nous réalisons une visite de reconnaissance offerte. Certifiés RGE, nous vous aidons également à constituer vos dossiers de demande d'aides financières.</p>
             </div>
             <a class="btn btn--accent" href="#contact" data-select-subject="Étude et devis de remplacement">
-              Planifier une visite gratuite
+              <span data-cms="devis.cta">Planifier une visite gratuite</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
@@ -531,16 +531,16 @@
     <section class="section" id="apropos">
       <div class="container">
         <div class="fleet-showcase reveal">
-          <div class="fleet-showcase__frame">
-            <img src="assets/images/camions-cab.jpg" alt="Les véhicules d'intervention SARL CAB Dépannage devant les Pyrénées" width="1554" height="761" loading="lazy">
+          <div class="fleet-showcase__frame" data-cms-img-wrap="camions">
+            <img src="assets/images/camions-cab.jpg" alt="Les véhicules d'intervention SARL CAB Dépannage devant les Pyrénées" width="1554" height="761" loading="lazy" data-cms-img="camions">
           </div>
-          <p class="fleet-showcase__caption">Nos véhicules d'intervention au pied des Pyrénées — départements 65, 32 et 64.</p>
+          <p class="fleet-showcase__caption" data-cms="fleet.caption">Nos véhicules d'intervention au pied des Pyrénées — départements 65, 32 et 64.</p>
         </div>
 
         <div class="about-grid">
           <div class="about-media reveal">
-            <div class="about-media__img">
-              <img src="assets/images/about-pac.jpg" alt="Pompe à chaleur air-eau installée proprement contre une maison en pierre rénovée des Hautes-Pyrénées" width="1200" height="900" loading="lazy">
+            <div class="about-media__img" data-cms-img-wrap="pac">
+              <img src="assets/images/about-pac.jpg" alt="Pompe à chaleur air-eau installée proprement contre une maison en pierre rénovée des Hautes-Pyrénées" width="1200" height="900" loading="lazy" data-cms-img="pac">
             </div>
             <div class="about-zones" aria-label="Départements d'intervention">
               <span class="zone-chip"><strong>65</strong> Hautes-Pyrénées</span>
@@ -550,23 +550,23 @@
           </div>
 
           <div class="about-copy reveal">
-            <span class="eyebrow eyebrow--sage">Notre société</span>
-            <h2>Une entreprise locale portée par trois co-gérants passionnés.</h2>
-            <p>Installée au 2 avenue des Cèdres à Aureilhan, la SARL CAB Dépannage met son savoir-faire au service des particuliers pour l'installation, l'entretien et le dépannage de leurs systèmes thermiques.</p>
-            <p>Orientée rénovation énergétique, notre équipe privilégie une relation directe, des conseils personnalisés et des matériels durables — avec le même interlocuteur tout au long de votre projet.</p>
+            <span class="eyebrow eyebrow--sage" data-cms="about.eyebrow">Notre société</span>
+            <h2 data-cms="about.title">Une entreprise locale portée par trois co-gérants passionnés.</h2>
+            <p data-cms="about.p1">Installée au 2 avenue des Cèdres à Aureilhan, la SARL CAB Dépannage met son savoir-faire au service des particuliers pour l'installation, l'entretien et le dépannage de leurs systèmes thermiques.</p>
+            <p data-cms="about.p2">Orientée rénovation énergétique, notre équipe privilégie une relation directe, des conseils personnalisés et des matériels durables — avec le même interlocuteur tout au long de votre projet.</p>
 
             <div class="about-stats">
               <div class="stat-item">
-                <strong class="tabular">3</strong>
-                <span>Co-gérants impliqués</span>
+                <strong class="tabular" data-cms="stat1.val">3</strong>
+                <span data-cms="stat1.label">Co-gérants impliqués</span>
               </div>
               <div class="stat-item">
-                <strong class="tabular">3</strong>
-                <span>Départements couverts</span>
+                <strong class="tabular" data-cms="stat2.val">3</strong>
+                <span data-cms="stat2.label">Départements couverts</span>
               </div>
               <div class="stat-item">
-                <strong class="tabular">25 km</strong>
-                <span>Zone tarifaire Tarbes</span>
+                <strong class="tabular" data-cms="stat3.val">25 km</strong>
+                <span data-cms="stat3.label">Zone tarifaire Tarbes</span>
               </div>
             </div>
           </div>
@@ -609,9 +609,9 @@
     <section class="section section--alt" id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Contact</span>
-          <h2>Parlons de votre projet ou de votre panne.</h2>
-          <p>Appelez-nous directement pour une urgence ou préparez votre demande de devis en quelques secondes.</p>
+          <span class="eyebrow" data-cms="contact.eyebrow">Contact</span>
+          <h2 data-cms="contact.title">Parlons de votre projet ou de votre panne.</h2>
+          <p data-cms="contact.lead">Appelez-nous directement pour une urgence ou préparez votre demande de devis en quelques secondes.</p>
         </div>
 
         <div class="contact-grid">
@@ -623,8 +623,8 @@
               </span>
               <div>
                 <div class="info-card__label">Téléphones</div>
-                <span class="info-card__value tabular"><a href="tel:+33670357397">06 70 35 73 97</a></span>
-                <span class="info-card__value tabular"><a href="tel:+33562360485">05 62 36 04 85</a></span>
+                <span class="info-card__value tabular"><a href="tel:+33670357397" data-cms-tel-link="phone1"><span data-cms-sync="phone1">06 70 35 73 97</span></a></span>
+                <span class="info-card__value tabular"><a href="tel:+33562360485" data-cms-tel-link="phone2"><span data-cms-sync="phone2">05 62 36 04 85</span></a></span>
               </div>
             </div>
 
@@ -634,7 +634,7 @@
               </span>
               <div>
                 <div class="info-card__label">E-mail</div>
-                <span class="info-card__value"><a href="mailto:cabdepannage@orange.fr">cabdepannage@orange.fr</a></span>
+                <span class="info-card__value"><a href="mailto:cabdepannage@orange.fr" data-cms-mail-link="email"><span data-cms="contact.email" data-cms-sync="email">cabdepannage@orange.fr</span></a></span>
               </div>
             </div>
 
@@ -644,11 +644,9 @@
               </span>
               <div>
                 <div class="info-card__label">Horaires d'ouverture</div>
-                <div class="info-card__sub tabular">
-                  <strong>Lun – Jeu :</strong> 09h00 – 12h00 · 14h00 – 18h00<br>
-                  <strong>Vendredi :</strong> 09h00 – 12h00 · 14h00 – 17h00<br>
-                  <strong>Hiver :</strong> permanence dépannage le samedi jusqu'à 15h00
-                </div>
+                <div class="info-card__sub tabular" data-cms="contact.hours">Lun – Jeu : 09h00 – 12h00 · 14h00 – 18h00
+Vendredi : 09h00 – 12h00 · 14h00 – 17h00
+Hiver : permanence dépannage le samedi jusqu'à 15h00</div>
               </div>
             </div>
 
@@ -658,8 +656,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
               <div>
-                <div class="map-card__title">2 avenue des Cèdres, 65800 Aureilhan</div>
-                <div class="map-card__sub">À proximité immédiate de Tarbes · Interventions 65, 32 et 64</div>
+                <div class="map-card__title" data-cms="contact.address" data-cms-sync="address">2 avenue des Cèdres, 65800 Aureilhan</div>
+                <div class="map-card__sub" data-cms="contact.zone">À proximité immédiate de Tarbes · Interventions 65, 32 et 64</div>
               </div>
               <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=2+Avenue+des+C%C3%A8dres+65800+Aureilhan" target="_blank" rel="noopener noreferrer">
                 Ouvrir l'itinéraire
@@ -670,8 +668,8 @@
 
           <!-- Formulaire -->
           <div class="form-card reveal">
-            <h3>Demande de devis ou dépannage</h3>
-            <p>Complétez ce formulaire : votre message sera prêt à être envoyé par e-mail à notre équipe.</p>
+            <h3 data-cms="form.title">Demande de devis ou dépannage</h3>
+            <p data-cms="form.lead">Complétez ce formulaire : votre message sera prêt à être envoyé par e-mail à notre équipe.</p>
 
             <form id="contact-form" novalidate>
               <div class="form-grid">
@@ -724,9 +722,9 @@
               <h4>Votre demande est prête</h4>
               <p>Si votre messagerie ne s'est pas ouverte automatiquement, utilisez l'un des raccourcis ci-dessous :</p>
               <div class="form-success__actions">
-                <a class="btn btn--primary btn--sm" id="form-mailto-link" href="mailto:cabdepannage@orange.fr">Ouvrir dans ma messagerie</a>
+                <a class="btn btn--primary btn--sm" id="form-mailto-link" href="mailto:cabdepannage@orange.fr" data-cms-mail-link="email">Ouvrir dans ma messagerie</a>
                 <button class="btn btn--ghost btn--sm" type="button" id="form-copy-btn">Copier la demande</button>
-                <a class="btn btn--ghost btn--sm tabular" href="tel:+33670357397">Appeler le 06 70 35 73 97</a>
+                <a class="btn btn--ghost btn--sm tabular" href="tel:+33670357397" data-cms-tel-link="phone1">Appeler le <span data-cms-sync="phone1">06 70 35 73 97</span></a>
               </div>
             </div>
           </div>
@@ -743,18 +741,18 @@
           <a class="brand" href="#top" aria-label="SARL CAB Dépannage">
             <img class="brand__mark" src="assets/images/logo-cab-mark.svg" alt="" width="38" height="38">
             <span class="brand__text">
-              <span class="brand__name">SARL CAB</span>
+              <span class="brand__name" data-cms-sync="brand.name">SARL CAB</span>
               <span class="brand__sub">Dépannage · Entretien · Remplacement</span>
             </span>
           </a>
-          <p>Entreprise qualifiée RGE &amp; Professionnel du Gaz spécialisée dans le chauffage, la pompe à chaleur, la climatisation et le dépannage plomberie.</p>
+          <p data-cms="footer.desc">Entreprise qualifiée RGE &amp; Professionnel du Gaz spécialisée dans le chauffage, la pompe à chaleur, la climatisation et le dépannage plomberie.</p>
         </div>
 
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul>
             <li><a href="#services">Services</a></li>
-            <li><a href="#offre">Action du moment</a></li>
+            <li data-offer-item><a href="#offre">Action du moment</a></li>
             <li><a href="#tarifs">Tarifs</a></li>
             <li><a href="#apropos">À propos</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -764,28 +762,29 @@
         <div class="footer-col">
           <h4>Contact</h4>
           <ul class="tabular">
-            <li>2 avenue des Cèdres<br>65800 Aureilhan</li>
-            <li><a href="tel:+33670357397">06 70 35 73 97</a></li>
-            <li><a href="tel:+33562360485">05 62 36 04 85</a></li>
-            <li><a href="mailto:cabdepannage@orange.fr">cabdepannage@orange.fr</a></li>
+            <li data-cms-sync="address">2 avenue des Cèdres, 65800 Aureilhan</li>
+            <li><a href="tel:+33670357397" data-cms-tel-link="phone1"><span data-cms-sync="phone1">06 70 35 73 97</span></a></li>
+            <li><a href="tel:+33562360485" data-cms-tel-link="phone2"><span data-cms-sync="phone2">05 62 36 04 85</span></a></li>
+            <li><a href="mailto:cabdepannage@orange.fr" data-cms-mail-link="email"><span data-cms-sync="email">cabdepannage@orange.fr</span></a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Horaires</h4>
           <ul class="tabular">
-            <li>Lun – Jeu<br>09h00 – 12h00 · 14h00 – 18h00</li>
-            <li>Vendredi<br>09h00 – 12h00 · 14h00 – 17h00</li>
-            <li>Permanence dépannage hivernale le samedi jusqu'à 15h00</li>
+            <li data-cms="footer.hours">Lun – Jeu : 09h00 – 12h00 · 14h00 – 18h00
+Vendredi : 09h00 – 12h00 · 14h00 – 17h00
+Permanence dépannage hivernale le samedi jusqu'à 15h00</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 SARL CAB Dépannage — Aureilhan (65). Tous droits réservés.</span>
+        <span data-cms="footer.copy">© 2026 SARL CAB Dépannage — Aureilhan (65). Tous droits réservés.</span>
         <div class="footer-legal">
           <a href="mentions-legales.html">Mentions légales</a>
           <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+          <a href="admin/">Administration</a>
         </div>
       </div>
     </div>
@@ -793,7 +792,7 @@
 
   <!-- Barre d'action rapide mobile -->
   <div class="mobile-bar" aria-label="Actions rapides">
-    <a class="btn btn--primary" href="tel:+33670357397">
+    <a class="btn btn--primary" href="tel:+33670357397" data-cms-tel-link="phone1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Appeler
     </a>
@@ -801,5 +800,6 @@
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cms.js" defer></script>
 </body>
 </html>
