@@ -1,1 +1,21 @@
-# CAB-depannage
+# SARL CAB Dépannage — Nouveau site vitrine
+
+Refonte minimaliste, lumineuse et responsive du site de la **SARL CAB Dépannage** (chauffage, pompes à chaleur, climatisation et dépannage plomberie à Aureilhan — Hautes-Pyrénées).
+
+## Aperçu technique
+- **100 % statique** (HTML5, CSS3, JavaScript vanilla) — aucun outil de build ni dépendance externe requis.
+- Prêt pour **GitHub Pages** et un éventuel nom de domaine personnalisé (`cab-depannage.fr`).
+- **Sans cookie ni traceur** (carte zone + itinéraire Google Maps ouvert au clic, formulaire de contact statique préparant l'e-mail + copie en 1 clic).
+- **Accessible & responsive** (desktop, tablette et mobile avec barre d'action rapide en bas d'écran).
+
+## Structure
+- `index.html` — Page principale (Accueil, Services, Action du moment, Tarifs en onglets, À propos & certifications, Contact)
+- `mentions-legales.html` — Mentions légales mises à jour (Aureilhan, SIREN/SIRET, RCS Tarbes)
+- `politique-de-confidentialite.html` — Politique RGPD simplifiée
+- `assets/css/styles.css` — Palette et mise en page
+- `assets/js/main.js` — Menu mobile, onglets tarifs, pré-remplissage formulaire et animations discrètes
+- `assets/images/` — Identité visuelle, badges de qualification et visuels éditoriaux
+- `manifest.webmanifest`, `robots.txt`, `sitemap.xml` — SEO et métadonnées
+
+## Mise à jour rapide
+Toutes les informations (horaires, tarifs, offre du moment, téléphone, e-mail) se modifient directement dans `index.html`.

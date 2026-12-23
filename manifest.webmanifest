@@ -1,0 +1,16 @@
+{
+  "name": "SARL CAB Dépannage",
+  "short_name": "CAB Dépannage",
+  "description": "Chauffage, climatisation, pompes à chaleur et dépannage plomberie à Aureilhan (65).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#162334",
+  "icons": [
+    {
+      "src": "assets/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
