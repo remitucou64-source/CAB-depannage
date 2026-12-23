@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://remitucou64-source.github.io/CAB-depannage/sitemap.xml
+Sitemap: https://cab-depannage.pages.dev/sitemap.xml

@@ -17,5 +17,9 @@ Refonte minimaliste, lumineuse et responsive du site de la **SARL CAB Dépannage
 - `assets/images/` — Identité visuelle, badges de qualification et visuels éditoriaux
 - `manifest.webmanifest`, `robots.txt`, `sitemap.xml` — SEO et métadonnées
 
+## Déploiement
+- **Site en ligne (Cloudflare Pages) :** https://cab-depannage.pages.dev
+- **Mise à jour automatique** à chaque push sur la branche `main`.
+
 ## Mise à jour rapide
 Toutes les informations (horaires, tarifs, offre du moment, téléphone, e-mail) se modifient directement dans `index.html`.
