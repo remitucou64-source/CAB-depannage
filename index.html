@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 
   <!-- Données structurées locales (Schema.org) -->
   <script type="application/ld+json">
@@ -93,6 +93,7 @@
         <a href="#offre" data-cms="nav.offer" data-offer-item>Offre</a>
         <a href="#tarifs" data-cms="nav.tarifs">Tarifs</a>
         <a href="#apropos" data-cms="nav.about">À propos</a>
+        <a href="#avis" data-cms="nav.avis">Avis</a>
         <a href="#contact" data-cms="nav.contact">Contact</a>
       </nav>
 
@@ -116,6 +117,7 @@
       <a href="#offre" data-offer-item>Action du moment</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#apropos">À propos</a>
+      <a href="#avis">Vos avis comptent</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="mobile-drawer__meta">
@@ -516,7 +518,11 @@
           <div class="devis-banner">
             <div>
               <h3 data-cms="devis.title">Étude technique et devis gratuits après visite sur chantier.</h3>
-              <p data-cms="devis.desc">Pour tout remplacement de chaudière (gaz ou fioul), installation de climatisation, pompe à chaleur ou système de production d'eau chaude sanitaire, nous réalisons une visite de reconnaissance offerte. Certifiés RGE, nous vous aidons également à constituer vos dossiers de demande d'aides financières.</p>
+              <p data-cms="devis.desc">Pour tout remplacement de chaudière (gaz ou fioul), installation de climatisation, pompe à chaleur ou système de production d'eau chaude sanitaire, nous réalisons une visite de reconnaissance offerte. Certifiés RGE, nous vous aidons également à constituer vos dossiers de demande d'aides financières (MaPrimeRénov').</p>
+              <div class="mpr-inline">
+                <a class="btn btn--ghost btn--sm" href="https://mesaides.france-renov.gouv.fr" target="_blank" rel="noopener noreferrer">Simuler MaPrimeRénov' ↗</a>
+                <a class="btn btn--ghost btn--sm" href="https://www.maprimerenov.gouv.fr" target="_blank" rel="noopener noreferrer">maprimerenov.gouv.fr ↗</a>
+              </div>
             </div>
             <a class="btn btn--accent" href="#contact" data-select-subject="Étude et devis de remplacement">
               <span data-cms="devis.cta">Planifier une visite gratuite</span>
@@ -605,8 +611,96 @@
       </div>
     </section>
 
+    <!-- Vos avis comptent -->
+    <section class="section section--alt" id="avis">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-cms="avis.eyebrow">Satisfaction client</span>
+          <h2 data-cms="avis.title">Vos avis comptent.</h2>
+          <p data-cms="avis.lead">Votre retour nous aide à continuer d'offrir un service local fiable, rapide et transparent. Consultez les avis clients ou partagez votre expérience.</p>
+        </div>
+
+        <div class="reviews-layout reveal">
+          <div>
+            <div class="rating-summary">
+              <div class="rating-summary__score">
+                <span class="rating-summary__num" id="rating-avg-num">4,4</span>
+                <div>
+                  <div class="rating-summary__stars" aria-label="4,4 sur 5">★★★★☆</div>
+                  <div class="rating-summary__meta" id="rating-meta-text">Note publique Google (9 avis)</div>
+                </div>
+              </div>
+              <a class="btn btn--light btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=SARL+CAB+D%C3%A9pannage+2+Avenue+des+C%C3%A8dres+65800+Aureilhan" target="_blank" rel="noopener noreferrer">Voir / déposer sur Google ↗</a>
+            </div>
+
+            <div class="reviews-list" id="reviews-list">
+              <div class="reviews-empty" id="reviews-empty">
+                <h3>Partagez votre expérience avec la SARL CAB</h3>
+                <p>Les avis laissés via ce formulaire apparaissent ici après validation, afin de garantir des retours authentiques de vrais clients.</p>
+                <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=SARL+CAB+D%C3%A9pannage+2+Avenue+des+C%C3%A8dres+65800+Aureilhan" target="_blank" rel="noopener noreferrer">Consulter nos avis Google ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Laisser un avis</h3>
+            <p>Quelques mots sur votre installation, entretien ou dépannage.</p>
+
+            <form id="review-form" novalidate>
+              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label>Votre note *</label>
+                  <div class="star-picker" role="radiogroup" aria-label="Note sur 5">
+                    <button type="button" class="star-btn is-active" data-star="1" aria-label="1 étoile">★</button>
+                    <button type="button" class="star-btn is-active" data-star="2" aria-label="2 étoiles">★</button>
+                    <button type="button" class="star-btn is-active" data-star="3" aria-label="3 étoiles">★</button>
+                    <button type="button" class="star-btn is-active" data-star="4" aria-label="4 étoiles">★</button>
+                    <button type="button" class="star-btn is-active" data-star="5" aria-label="5 étoiles">★</button>
+                  </div>
+                  <input type="hidden" name="rating" id="review-rating" value="5">
+                </div>
+                <div class="field">
+                  <label for="rev-author">Prénom / Nom *</label>
+                  <input id="rev-author" name="author" type="text" required maxlength="80" placeholder="Ex. Sophie M.">
+                </div>
+                <div class="field">
+                  <label for="rev-city">Commune</label>
+                  <input id="rev-city" name="city" type="text" maxlength="60" placeholder="Ex. Aureilhan, Tarbes">
+                </div>
+                <div class="field field--full">
+                  <label for="rev-service">Type d'intervention</label>
+                  <select id="rev-service" name="service">
+                    <option value="">Sélectionner…</option>
+                    <option value="Chauffage / Chaudière">Chauffage / Chaudière</option>
+                    <option value="Pompe à chaleur">Pompe à chaleur</option>
+                    <option value="Climatisation">Climatisation</option>
+                    <option value="Plomberie / Eau chaude">Plomberie / Eau chaude</option>
+                    <option value="Entretien annuel">Entretien annuel</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="rev-comment">Votre avis *</label>
+                  <textarea id="rev-comment" name="comment" required minlength="10" maxlength="800" placeholder="Rapidité d'intervention, qualité du travail, conseils…"></textarea>
+                </div>
+                <div class="field field--full">
+                  <div class="form-error" id="review-error" role="alert"></div>
+                  <button class="btn btn--accent" type="submit" id="review-submit">Envoyer mon avis</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" id="review-success" role="status" aria-live="polite">
+              <h4>Merci pour votre avis !</h4>
+              <p>Il a bien été transmis et sera publié sur le site dès validation par l'équipe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
-    <section class="section section--alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow" data-cms="contact.eyebrow">Contact</span>
@@ -650,19 +744,21 @@ Hiver : permanence dépannage le samedi jusqu'à 15h00</div>
               </div>
             </div>
 
-            <!-- Carte sans traceur ni cookie -->
+            <!-- Carte interactive esthétique (Aureilhan : 43.2354141, 0.1040275) -->
             <div class="map-card">
-              <span class="map-card__pin" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </span>
-              <div>
-                <div class="map-card__title" data-cms="contact.address" data-cms-sync="address">2 avenue des Cèdres, 65800 Aureilhan</div>
-                <div class="map-card__sub" data-cms="contact.zone">À proximité immédiate de Tarbes · Interventions 65, 32 et 64</div>
+              <div class="cab-map" id="cab-map" aria-label="Carte interactive — 2 avenue des Cèdres, 65800 Aureilhan">
+                <div class="cab-map__fallback">Chargement de la carte interactive d'Aureilhan…</div>
               </div>
-              <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=2+Avenue+des+C%C3%A8dres+65800+Aureilhan" target="_blank" rel="noopener noreferrer">
-                Ouvrir l'itinéraire
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
+              <div class="map-card__meta">
+                <div>
+                  <div class="map-card__title" data-cms="contact.address" data-cms-sync="address">2 avenue des Cèdres, 65800 Aureilhan</div>
+                  <div class="map-card__sub" data-cms="contact.zone">Zone tarifaire : 25 km autour de Tarbes · 65, 32 et 64</div>
+                </div>
+                <div class="map-card__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" id="map-recenter-btn">Centrer</button>
+                  <a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=2+Avenue+des+C%C3%A8dres+65800+Aureilhan" target="_blank" rel="noopener noreferrer">Itinéraire ↗</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -799,7 +895,7 @@ Permanence dépannage hivernale le samedi jusqu'à 15h00</li>
     <a class="btn btn--accent" href="#contact" data-select-subject="Demande de devis gratuit">Devis gratuit</a>
   </div>
 
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/cms.js" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/cms.js?v=4" defer></script>
 </body>
 </html>

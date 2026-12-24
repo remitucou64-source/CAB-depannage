@@ -7,6 +7,7 @@
   "use strict";
 
   const FONT_MAP = {
+    inter: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     fraunces: '"Fraunces", Georgia, "Times New Roman", serif',
     jakarta: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     georgia: 'Georgia, "Times New Roman", serif',
@@ -166,6 +167,16 @@
     applyContent(content, false);
     window.CAB_CMS_CONTENT = content;
 
+    // Comptage de visite anonyme (1 fois par session, sans cookie ni IP)
+    if (!wantsEdit && !["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+      try {
+        if (!sessionStorage.getItem("cab_visit_logged")) {
+          sessionStorage.setItem("cab_visit_logged", "1");
+          fetch("/api/visit", { method: "POST", keepalive: true }).catch(() => {});
+        }
+      } catch {}
+    }
+
     if (!wantsEdit) return;
 
     try {
@@ -183,11 +194,11 @@
 
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "assets/css/editor.css?v=1";
+      css.href = "assets/css/editor.css?v=2";
       document.head.appendChild(css);
 
       const script = document.createElement("script");
-      script.src = "assets/js/editor.js?v=1";
+      script.src = "assets/js/editor.js?v=2";
       script.defer = true;
       document.head.appendChild(script);
     } catch {

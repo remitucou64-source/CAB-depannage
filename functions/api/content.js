@@ -60,6 +60,8 @@ export async function onRequestDelete({ request, env }) {
     env.CAB_CMS.delete("media:promo"),
     env.CAB_CMS.delete("media:camions"),
     env.CAB_CMS.delete("media:pac"),
+    env.CAB_CMS.delete("media:clim"),
+    env.CAB_CMS.delete("media:pac_home"),
   ]);
   return jsonResponse({ ok: true, content: EMPTY_CONTENT }, 200);
 }

@@ -3,6 +3,7 @@
 export const SESSION_COOKIE = "cab_session";
 export const SESSION_TTL_SEC = 60 * 60 * 24 * 7; // 7 jours
 export const CONTENT_KEY = "cms:content";
+export const REVIEWS_KEY = "cms:reviews";
 export const AUTH_KEY = "auth:override";
 const PBKDF2_ITERATIONS = 100000;
 
@@ -200,7 +201,7 @@ export const EMPTY_CONTENT = {
   media: {},
 };
 
-const ALLOWED_FONTS = new Set(["", "fraunces", "jakarta", "georgia"]);
+const ALLOWED_FONTS = new Set(["", "inter", "fraunces", "jakarta", "georgia"]);
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const KEY_RE = /^[a-z0-9._-]{1,64}$/;
 
@@ -251,4 +252,4 @@ export function sanitizeContent(input) {
   return out;
 }
 
-export const ALLOWED_MEDIA_KEYS = new Set(["hero", "promo", "camions", "pac"]);
+export const ALLOWED_MEDIA_KEYS = new Set(["hero", "promo", "camions", "pac", "clim", "pac_home"]);

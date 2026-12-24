@@ -47,6 +47,8 @@
   dock.innerHTML = `
     <span class="cms-dock__status"><span class="cms-dot"></span><span id="cms-status-text">Mode édition — cliquez sur un texte ou une photo</span></span>
     <button type="button" class="cms-dock__btn cms-dock__btn--save" id="cms-save-btn">Enregistrer</button>
+    <button type="button" class="cms-dock__btn" id="cms-stats-btn">Statistiques</button>
+    <button type="button" class="cms-dock__btn" id="cms-reviews-btn">Avis<span class="cms-badge" id="cms-rev-badge" style="display:none">0</span></button>
     <button type="button" class="cms-dock__btn" id="cms-options-btn">Options</button>
     <button type="button" class="cms-dock__btn" id="cms-exit-btn">Voir le site</button>
   `;
@@ -69,8 +71,7 @@
   fmtBar.innerHTML = `
     <select id="cms-font-select" title="Police d'écriture" aria-label="Police d'écriture">
       <option value="">Police par défaut</option>
-      <option value="fraunces">Élégante (Fraunces)</option>
-      <option value="jakarta">Moderne (Jakarta)</option>
+      <option value="inter">Moderne (Inter)</option>
       <option value="georgia">Classique (Georgia)</option>
     </select>
     <button type="button" class="cms-fmt-btn" id="cms-size-down" title="Réduire la taille">A−</button>
@@ -79,12 +80,12 @@
     <button type="button" class="cms-fmt-btn" id="cms-bold-btn" title="Gras"><strong>B</strong></button>
     <button type="button" class="cms-fmt-btn" id="cms-italic-btn" title="Italique"><em>I</em></button>
     <span class="cms-fmt-sep"></span>
-    <button type="button" class="cms-swatch" data-color="#162334" style="background:#162334" title="Ardoise"></button>
-    <button type="button" class="cms-swatch" data-color="#485464" style="background:#485464" title="Gris doux"></button>
-    <button type="button" class="cms-swatch" data-color="#c85a26" style="background:#c85a26" title="Terre cuite"></button>
-    <button type="button" class="cms-swatch" data-color="#486e4e" style="background:#486e4e" title="Vert sauge"></button>
+    <button type="button" class="cms-swatch" data-color="#0b1320" style="background:#0b1320" title="Bleu nuit"></button>
+    <button type="button" class="cms-swatch" data-color="#475569" style="background:#475569" title="Gris ardoise"></button>
+    <button type="button" class="cms-swatch" data-color="#1d5b96" style="background:#1d5b96" title="Bleu CAB"></button>
+    <button type="button" class="cms-swatch" data-color="#c85a26" style="background:#c85a26" title="Orange CAB"></button>
     <button type="button" class="cms-swatch" data-color="#ffffff" style="background:#ffffff" title="Blanc"></button>
-    <input type="color" class="cms-color-input" id="cms-color-picker" title="Autre couleur" value="#162334">
+    <input type="color" class="cms-color-input" id="cms-color-picker" title="Autre couleur" value="#0b1320">
     <button type="button" class="cms-fmt-btn" id="cms-style-reset" title="Réinitialiser le style">↺</button>
   `;
   document.body.appendChild(fmtBar);
@@ -476,6 +477,268 @@
     if (dirty && !window.confirm("Vous avez des modifications non enregistrées. Quitter quand même ?")) return;
     dirty = false;
     window.location.href = "/";
+  });
+
+  // =========================================================================
+  // Modal Statistiques de visites (semaine / mois / graphiques)
+  // =========================================================================
+  const statsBackdrop = document.createElement("div");
+  statsBackdrop.className = "cms-modal-backdrop";
+  statsBackdrop.innerHTML = `
+    <div class="cms-modal cms-modal--wide" role="dialog" aria-modal="true" aria-label="Statistiques de visites">
+      <button type="button" class="cms-modal-close" id="cms-stats-close" aria-label="Fermer">×</button>
+      <h3>Statistiques de visites</h3>
+      <p style="font-size:0.84rem;color:#64748b;">Comptage anonyme par jour (sans cookie ni donnée personnelle, conforme RGPD).</p>
+      <div id="cms-stats-body" style="margin-top:0.8rem;font-size:0.9rem;color:#64748b;">Chargement…</div>
+    </div>
+  `;
+  document.body.appendChild(statsBackdrop);
+
+  function buildBars(items, isOrange) {
+    const maxVal = Math.max(1, ...items.map((x) => x.count || 0));
+    const wrap = document.createElement("div");
+    wrap.className = "cms-bars";
+    items.forEach((it) => {
+      const col = document.createElement("div");
+      col.className = "cms-bar-col";
+      const val = document.createElement("span");
+      val.className = "cms-bar-val";
+      val.textContent = String(it.count || 0);
+      const fill = document.createElement("div");
+      fill.className = isOrange ? "cms-bar-fill cms-bar-fill--orange" : "cms-bar-fill";
+      const pct = Math.max(6, Math.round(((it.count || 0) / maxVal) * 100));
+      fill.style.height = `${it.count ? pct : 5}%`;
+      if (!it.count) fill.style.opacity = "0.28";
+      const lbl = document.createElement("span");
+      lbl.className = "cms-bar-lbl";
+      lbl.textContent = it.label;
+      col.appendChild(val);
+      col.appendChild(fill);
+      col.appendChild(lbl);
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  async function refreshPendingBadge() {
+    try {
+      const res = await fetch("/api/stats", { cache: "no-store", credentials: "same-origin" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const badge = dock.querySelector("#cms-rev-badge");
+      if (badge) {
+        const pending = Number(data.pendingReviews) || 0;
+        badge.textContent = String(pending);
+        badge.style.display = pending > 0 ? "inline-flex" : "none";
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  refreshPendingBadge();
+
+  dock.querySelector("#cms-stats-btn").addEventListener("click", async () => {
+    statsBackdrop.classList.add("is-open");
+    const body = statsBackdrop.querySelector("#cms-stats-body");
+    body.textContent = "Chargement…";
+    const data = await refreshPendingBadge();
+    if (!data) {
+      body.textContent = "Impossible de charger les statistiques pour le moment.";
+      return;
+    }
+    body.textContent = "";
+    const grid = document.createElement("div");
+    grid.className = "cms-stats-grid";
+    [
+      { label: "Aujourd'hui", val: data.today || 0 },
+      { label: "Cette semaine", val: data.thisWeek || 0 },
+      { label: "Ce mois-ci", val: data.thisMonth || 0 },
+      { label: "Total", val: data.total || 0 },
+    ].forEach((s) => {
+      const box = document.createElement("div");
+      box.className = "cms-stat-box";
+      const st = document.createElement("strong");
+      st.textContent = String(s.val);
+      const sp = document.createElement("span");
+      sp.textContent = s.label;
+      box.appendChild(st);
+      box.appendChild(sp);
+      grid.appendChild(box);
+    });
+    body.appendChild(grid);
+
+    const t1 = document.createElement("div");
+    t1.className = "cms-chart-title";
+    t1.textContent = `7 derniers jours (${data.last7Total || 0} visites)`;
+    body.appendChild(t1);
+    body.appendChild(buildBars(data.last7Days || [], true));
+
+    const t2 = document.createElement("div");
+    t2.className = "cms-chart-title";
+    t2.textContent = "6 derniers mois";
+    body.appendChild(t2);
+    body.appendChild(buildBars(data.last6Months || [], false));
+  });
+
+  statsBackdrop.querySelector("#cms-stats-close").addEventListener("click", () => statsBackdrop.classList.remove("is-open"));
+  statsBackdrop.addEventListener("click", (e) => { if (e.target === statsBackdrop) statsBackdrop.classList.remove("is-open"); });
+
+  // =========================================================================
+  // Modal Gestion des avis clients (modération + ajout avis Google)
+  // =========================================================================
+  const revBackdrop = document.createElement("div");
+  revBackdrop.className = "cms-modal-backdrop";
+  revBackdrop.innerHTML = `
+    <div class="cms-modal cms-modal--wide" role="dialog" aria-modal="true" aria-label="Gestion des avis clients">
+      <button type="button" class="cms-modal-close" id="cms-rev-close" aria-label="Fermer">×</button>
+      <h3>Avis clients</h3>
+      <p style="font-size:0.84rem;color:#64748b;">Validez les avis laissés sur le site ou ajoutez un vrai avis Google reçu.</p>
+
+      <div class="cms-modal-section">
+        <strong style="display:block;margin-bottom:0.6rem;">Ajouter un avis client (publié immédiatement)</strong>
+        <form id="cms-add-rev-form">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div>
+              <label for="cms-r-author">Prénom / Nom</label>
+              <input id="cms-r-author" type="text" required placeholder="Ex. Jean D.">
+            </div>
+            <div>
+              <label for="cms-r-city">Commune</label>
+              <input id="cms-r-city" type="text" placeholder="Ex. Tarbes">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div>
+              <label for="cms-r-rating">Note (1 à 5)</label>
+              <input id="cms-r-rating" type="text" value="5" required>
+            </div>
+            <div>
+              <label for="cms-r-source">Source</label>
+              <input id="cms-r-source" type="text" value="Google">
+            </div>
+          </div>
+          <label for="cms-r-comment">Commentaire</label>
+          <textarea id="cms-r-comment" required minlength="10" style="width:100%;min-height:70px;border:1px solid #d2cbc0;border-radius:10px;padding:0.6rem 0.75rem;margin-bottom:0.65rem;font:inherit;font-size:0.88rem;" placeholder="Texte de l'avis client…"></textarea>
+          <button type="submit" class="btn btn--blue btn--sm">Publier cet avis</button>
+        </form>
+      </div>
+
+      <div class="cms-modal-section">
+        <strong style="display:block;">Avis enregistrés</strong>
+        <div class="cms-rev-list" id="cms-rev-list">Chargement…</div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(revBackdrop);
+
+  async function loadAdminReviews() {
+    const listEl = revBackdrop.querySelector("#cms-rev-list");
+    listEl.textContent = "Chargement…";
+    try {
+      const res = await fetch("/api/reviews?all=1", { cache: "no-store", credentials: "same-origin" });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      const items = Array.isArray(data.reviews) ? data.reviews : [];
+      listEl.textContent = "";
+      if (!items.length) {
+        listEl.textContent = "Aucun avis enregistré pour le moment.";
+        return;
+      }
+      items.forEach((r) => {
+        const box = document.createElement("div");
+        box.className = "cms-rev-item";
+        const head = document.createElement("div");
+        head.className = "cms-rev-item__head";
+        const title = document.createElement("span");
+        title.textContent = `${r.author}${r.city ? " · " + r.city : ""} (${r.rating}/5)`;
+        const pill = document.createElement("span");
+        pill.className = r.status === "approved"
+          ? "cms-rev-item__pill cms-rev-item__pill--ok"
+          : "cms-rev-item__pill cms-rev-item__pill--wait";
+        pill.textContent = r.status === "approved" ? "Publié" : "En attente";
+        head.appendChild(title);
+        head.appendChild(pill);
+
+        const p = document.createElement("p");
+        p.textContent = r.comment;
+
+        const actions = document.createElement("div");
+        actions.className = "cms-rev-actions";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = r.status === "approved" ? "cms-mini-btn" : "cms-mini-btn cms-mini-btn--ok";
+        toggleBtn.textContent = r.status === "approved" ? "Masquer" : "Approuver";
+        toggleBtn.addEventListener("click", async () => {
+          await fetch("/api/reviews", {
+            method: "PATCH",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: r.id, status: r.status === "approved" ? "pending" : "approved" }),
+          });
+          await loadAdminReviews();
+          refreshPendingBadge();
+          if (window.CAB_RELOAD_REVIEWS) window.CAB_RELOAD_REVIEWS();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "cms-mini-btn cms-mini-btn--del";
+        delBtn.textContent = "Supprimer";
+        delBtn.addEventListener("click", async () => {
+          if (!window.confirm("Supprimer cet avis ?")) return;
+          await fetch(`/api/reviews?id=${encodeURIComponent(r.id)}`, { method: "DELETE", credentials: "same-origin" });
+          await loadAdminReviews();
+          refreshPendingBadge();
+          if (window.CAB_RELOAD_REVIEWS) window.CAB_RELOAD_REVIEWS();
+        });
+
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+        box.appendChild(head);
+        box.appendChild(p);
+        box.appendChild(actions);
+        listEl.appendChild(box);
+      });
+    } catch {
+      listEl.textContent = "Impossible de charger les avis.";
+    }
+  }
+
+  dock.querySelector("#cms-reviews-btn").addEventListener("click", () => {
+    revBackdrop.classList.add("is-open");
+    loadAdminReviews();
+  });
+  revBackdrop.querySelector("#cms-rev-close").addEventListener("click", () => revBackdrop.classList.remove("is-open"));
+  revBackdrop.addEventListener("click", (e) => { if (e.target === revBackdrop) revBackdrop.classList.remove("is-open"); });
+
+  revBackdrop.querySelector("#cms-add-rev-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const author = revBackdrop.querySelector("#cms-r-author").value.trim();
+    const city = revBackdrop.querySelector("#cms-r-city").value.trim();
+    const rating = Math.max(1, Math.min(5, Number(revBackdrop.querySelector("#cms-r-rating").value) || 5));
+    const source = revBackdrop.querySelector("#cms-r-source").value.trim() || "Google";
+    const comment = revBackdrop.querySelector("#cms-r-comment").value.trim();
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ author, city, rating, source, comment, approved: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erreur");
+      e.target.reset();
+      revBackdrop.querySelector("#cms-r-rating").value = "5";
+      revBackdrop.querySelector("#cms-r-source").value = "Google";
+      showToast("Avis publié !");
+      loadAdminReviews();
+      refreshPendingBadge();
+      if (window.CAB_RELOAD_REVIEWS) window.CAB_RELOAD_REVIEWS();
+    } catch (err) {
+      showToast(err.message || "Erreur d'ajout", true);
+    }
   });
 
   window.addEventListener("beforeunload", (e) => {

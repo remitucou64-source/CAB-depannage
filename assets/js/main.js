@@ -227,4 +227,227 @@
 
     sectionMap.forEach((item) => activeObs.observe(item.section));
   }
+
+  // 7. Carte interactive Leaflet (Aureilhan : 43.2354141, 0.1040275)
+  const CAB_COORDS = [43.2354141, 0.1040275];
+  let mapInstance = null;
+  let mapLoading = false;
+
+  function loadLeafletAssets() {
+    return new Promise((resolve, reject) => {
+      if (window.L) return resolve();
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(css);
+
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Leaflet unavailable"));
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensureMapInitialized() {
+    const el = document.getElementById("cab-map");
+    if (!el || mapInstance || mapLoading) return;
+    mapLoading = true;
+    try {
+      await loadLeafletAssets();
+      el.textContent = "";
+      const map = window.L.map(el, {
+        center: CAB_COORDS,
+        zoom: 12,
+        scrollWheelZoom: false,
+      });
+
+      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap",
+        maxZoom: 19,
+      }).addTo(map);
+
+      window.L.circle(CAB_COORDS, {
+        radius: 25000,
+        color: "#c85a26",
+        weight: 1.5,
+        opacity: 0.45,
+        fillColor: "#c85a26",
+        fillOpacity: 0.06,
+      }).addTo(map);
+
+      const pinIcon = window.L.divIcon({
+        className: "",
+        html: '<div class="cab-pin"></div>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30],
+      });
+
+      const marker = window.L.marker(CAB_COORDS, { icon: pinIcon }).addTo(map);
+      marker.bindPopup("<strong>SARL CAB Dépannage</strong><br>2 avenue des Cèdres<br>65800 Aureilhan").openPopup();
+
+      const recenterBtn = document.getElementById("map-recenter-btn");
+      if (recenterBtn) {
+        recenterBtn.addEventListener("click", () => {
+          map.setView(CAB_COORDS, 13, { animate: true });
+          marker.openPopup();
+        });
+      }
+
+      mapInstance = map;
+      setTimeout(() => map.invalidateSize(), 200);
+    } catch {
+      el.textContent = "";
+      const fb = document.createElement("div");
+      fb.className = "cab-map__fallback";
+      fb.textContent = "Carte temporairement indisponible — utilisez le bouton Itinéraire ci-dessous.";
+      el.appendChild(fb);
+    } finally {
+      mapLoading = false;
+    }
+  }
+
+  const mapEl = document.getElementById("cab-map");
+  if (mapEl) {
+    if ("IntersectionObserver" in window) {
+      const mapObs = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          ensureMapInitialized();
+          mapObs.disconnect();
+        }
+      }, { rootMargin: "300px 0px" });
+      mapObs.observe(mapEl);
+    } else {
+      ensureMapInitialized();
+    }
+  }
+
+  // 8. Avis clients ("Vos avis comptent")
+  function renderStars(n) {
+    const val = Math.max(1, Math.min(5, Math.round(Number(n) || 5)));
+    return "★".repeat(val) + "☆".repeat(5 - val);
+  }
+
+  async function loadPublicReviews() {
+    const listEl = document.getElementById("reviews-list");
+    if (!listEl) return;
+    try {
+      const res = await fetch("/api/reviews", { cache: "no-store" });
+      if (!res.ok || !(res.headers.get("Content-Type") || "").includes("application/json")) return;
+      const data = await res.json();
+      const items = Array.isArray(data.reviews) ? data.reviews : [];
+      if (!items.length) return;
+
+      listEl.textContent = "";
+      items.forEach((r) => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+        const top = document.createElement("div");
+        top.className = "review-card__top";
+        const stars = document.createElement("div");
+        stars.className = "review-card__stars";
+        stars.textContent = renderStars(r.rating);
+        const src = document.createElement("span");
+        src.className = "review-card__source";
+        src.textContent = r.source || "Site";
+        top.appendChild(stars);
+        top.appendChild(src);
+
+        const body = document.createElement("p");
+        body.className = "review-card__text";
+        body.textContent = r.comment;
+
+        const author = document.createElement("div");
+        author.className = "review-card__author";
+        const strong = document.createElement("strong");
+        strong.textContent = r.author;
+        author.appendChild(strong);
+        const parts = [];
+        if (r.city) parts.push(r.city);
+        if (r.service) parts.push(r.service);
+        if (parts.length) author.appendChild(document.createTextNode(` · ${parts.join(" — ")}`));
+
+        card.appendChild(top);
+        card.appendChild(body);
+        card.appendChild(author);
+        listEl.appendChild(card);
+      });
+
+      const metaText = document.getElementById("rating-meta-text");
+      if (metaText) {
+        metaText.textContent = `Note publique Google (9 avis) · ${items.length} avis affiché${items.length > 1 ? "s" : ""}`;
+      }
+    } catch {}
+  }
+
+  window.CAB_RELOAD_REVIEWS = loadPublicReviews;
+  loadPublicReviews();
+
+  const starBtns = Array.from(document.querySelectorAll(".star-btn"));
+  const ratingInput = document.getElementById("review-rating");
+  if (starBtns.length && ratingInput) {
+    starBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = Number(btn.getAttribute("data-star")) || 5;
+        ratingInput.value = String(val);
+        starBtns.forEach((b) => b.classList.toggle("is-active", Number(b.getAttribute("data-star")) <= val));
+      });
+    });
+  }
+
+  const reviewForm = document.getElementById("review-form");
+  if (reviewForm) {
+    const errBox = document.getElementById("review-error");
+    const okBox = document.getElementById("review-success");
+    const submitBtn = document.getElementById("review-submit");
+
+    reviewForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.classList.remove("is-visible");
+      okBox.classList.remove("is-visible");
+
+      const payload = {
+        author: reviewForm.author.value.trim(),
+        city: reviewForm.city.value.trim(),
+        service: reviewForm.service.value,
+        rating: Number(ratingInput?.value || 5),
+        comment: reviewForm.comment.value.trim(),
+        website: reviewForm.website.value,
+      };
+      if (payload.author.length < 2) {
+        errBox.textContent = "Merci d'indiquer votre prénom ou nom.";
+        errBox.classList.add("is-visible");
+        return;
+      }
+      if (payload.comment.length < 10) {
+        errBox.textContent = "Votre avis doit contenir au moins 10 caractères.";
+        errBox.classList.add("is-visible");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi…";
+      try {
+        const res = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Erreur lors de l'envoi.");
+        reviewForm.reset();
+        if (ratingInput) ratingInput.value = "5";
+        starBtns.forEach((b) => b.classList.add("is-active"));
+        okBox.classList.add("is-visible");
+      } catch (err) {
+        errBox.textContent = err.message || "Envoi indisponible pour le moment.";
+        errBox.classList.add("is-visible");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer mon avis";
+      }
+    });
+  }
 })();
